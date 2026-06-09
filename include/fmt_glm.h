@@ -6,7 +6,7 @@
 template <typename Char>
 struct glm_formatter_base {
 private:
-    int m_prec = 3;
+    int m_prec = -1;
 protected:
     FMT_CONSTEXPR auto doParse(fmt::parse_context<Char>& ctx) -> const Char* {
         auto it = ctx.begin();
@@ -351,9 +351,9 @@ struct fmt::formatter<glm::mat4, Char> : protected glm_formatter_base<Char>
         if (prec > 0)
         {
             return fmt::format_to(ctx.out(),
-                "[[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],\n"
-                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],\n"
-                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],\n"
+                "[[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],"
+                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],"
+                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],"
                 "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}]]",
                 m[0][0], prec, m[0][1], prec, m[0][2], prec, m[0][3], prec,
                 m[1][0], prec, m[1][1], prec, m[1][2], prec, m[1][3], prec,
@@ -361,9 +361,9 @@ struct fmt::formatter<glm::mat4, Char> : protected glm_formatter_base<Char>
                 m[3][0], prec, m[3][1], prec, m[3][2], prec, m[3][3], prec);
         }
         return fmt::format_to(ctx.out(),
-            "[[{},{},{},{}],\n"
-            "[{},{},{},{}],\n"
-            "[{},{},{},{}],\n"
+            "[[{},{},{},{}],"
+            "[{},{},{},{}],"
+            "[{},{},{},{}],"
             "[{},{},{},{}]]",
             m[0][0], m[0][1], m[0][2], m[0][3],
             m[1][0], m[1][1], m[1][2], m[1][3],
@@ -442,9 +442,9 @@ struct fmt::formatter<glm::dmat4, Char> : protected glm_formatter_base<Char>
         if (prec > 0)
         {
             return fmt::format_to(ctx.out(),
-                "[[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],\n"
-                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],\n"
-                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],\n"
+                "[[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],"
+                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],"
+                "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}],"
                 "[{:.{}f},{:.{}f},{:.{}f},{:.{}f}]]",
                 m[0][0], prec, m[0][1], prec, m[0][2], prec, m[0][3], prec,
                 m[1][0], prec, m[1][1], prec, m[1][2], prec, m[1][3], prec,
@@ -452,9 +452,9 @@ struct fmt::formatter<glm::dmat4, Char> : protected glm_formatter_base<Char>
                 m[3][0], prec, m[3][1], prec, m[3][2], prec, m[3][3], prec);
         }
         return fmt::format_to(ctx.out(),
-            "[[{},{},{},{}],\n"
-            "[{},{},{},{}],\n"
-            "[{},{},{},{}],\n"
+            "[[{},{},{},{}],"
+            "[{},{},{},{}],"
+            "[{},{},{},{}],"
             "[{},{},{},{}]]",
             m[0][0], m[0][1], m[0][2], m[0][3],
             m[1][0], m[1][1], m[1][2], m[1][3],
