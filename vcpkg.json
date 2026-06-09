@@ -1,0 +1,12 @@
+{
+  "dependencies": [
+    "glm",
+    "fmt",
+    {
+      "name": "spdlog",
+      "features": [
+        "fmt"
+      ]
+    }
+  ]
+}
